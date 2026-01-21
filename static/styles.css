@@ -1,0 +1,106 @@
+body {
+    min-width: 1400px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Force desktop dashboard width */
+body {
+    min-width: 1400px;
+}
+
+/* ===== CHART GRID (2 x 3) ===== */
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+/* Chart cards */
+.chart-card {
+    height: 420px;              /* CRITICAL: uniform height */
+    padding: 10px;
+    overflow: hidden;
+}
+
+/* Force Plotly to stay inside cards */
+.chart-card > div {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Make Plotly SVG fit container */
+.chart-card svg {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+h2, h3 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+a {
+    text-decoration: none;
+    color: #3498db;
+}
+
+.dashboard-header {
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.filter-card {
+    margin-bottom: 20px;
+}
+
+.filter-card select,
+.filter-card input,
+.filter-card button {
+    margin-right: 10px;
+    padding: 6px 10px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    text-align: center;
+}
+
+.kpi-value {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 8px;
+    color: #34495e;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.chart-card {
+    padding: 10px;
+}
+
+.chart-card > div {
+    width: 100% !important;
+    height: 100% !important;
+}

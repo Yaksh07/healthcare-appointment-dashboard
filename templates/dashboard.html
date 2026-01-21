@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Healthcare Dashboard</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<div class="dashboard-header">
+    <h2>Healthcare Appointments Dashboard</h2>
+    <p>
+        Logged in as <strong>{{ username }}</strong> ({{ role }})
+        | <a href="/logout">Logout</a>
+    </p>
+</div>
+
+<!-- ================= FILTERS ================= -->
+<div class="card filter-card">
+    <form method="post">
+        <label>Clinic:</label>
+        <select name="clinic">
+            <option>All</option>
+            {% for c in clinics %}
+            <option value="{{ c }}" {% if c == selected_clinic %}selected{% endif %}>
+                {{ c }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Doctor:</label>
+        <select name="doctor">
+            <option>All</option>
+            {% for d in doctors %}
+            <option value="{{ d }}" {% if d == selected_doctor %}selected{% endif %}>
+                {{ d }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <input type="date" name="start_date" value="{{ start_date or '' }}">
+        <input type="date" name="end_date" value="{{ end_date or '' }}">
+
+
+        <button type="submit">Apply Filters</button>
+    </form>
+</div>
+
+<!-- ================= KPI CARDS ================= -->
+<div class="kpi-grid">
+    <div class="card kpi-card">
+        <h4>Total Patients</h4>
+        <div class="kpi-value">{{ total_patients }}</div>
+    </div>
+
+    <div class="card kpi-card">
+        <h4>Avg Waiting Time (min)</h4>
+        <div class="kpi-value">{{ avg_waiting_time }}</div>
+    </div>
+
+    <div class="card kpi-card">
+        <h4>Next Day Prediction</h4>
+        <div class="kpi-value">{{ next_day_prediction }}</div>
+    </div>
+
+    <div class="card kpi-card">
+        <h4>Clinic Utilization (%)</h4>
+        <div class="kpi-value">{{ clinic_utilization }}</div>
+    </div>
+</div>
+
+<!-- ================= ANALYTICS (2 x 3 GRID) ================= -->
+<h3>Analytics</h3>
+
+<div class="chart-grid">
+
+    <!-- ROW 1 -->
+    <div class="card chart-card">
+        {{ disease_chart | safe }}
+    </div>
+
+    <div class="card chart-card">
+        {{ waiting_chart | safe }}
+    </div>
+
+    <div class="card chart-card">
+        {{ heatmap_chart | safe }}
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="card chart-card">
+        {{ age_chart | safe }}
+    </div>
+
+    <div class="card chart-card">
+        {{ gender_chart | safe }}
+    </div>
+
+    <div class="card chart-card">
+        {{ severity_chart | safe }}
+    </div>
+
+</div>
+
+<!-- ================= ML FORECAST ================= -->
+<h3>30-Day Appointment Forecast</h3>
+
+<div class="card chart-card">
+    {{ monthly_forecast_chart | safe }}
+</div>
+
+</body>
+</html>
